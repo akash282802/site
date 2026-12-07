@@ -9,8 +9,8 @@ import { site } from "@/lib/site";
 type FormValues = {
   name: string;
   email: string;
-  company: string;
-  size: string;
+  organisation: string;
+  role: string;
   message: string;
 };
 
@@ -19,8 +19,8 @@ type FormErrors = Partial<Record<keyof FormValues, string>>;
 const emptyValues: FormValues = {
   name: "",
   email: "",
-  company: "",
-  size: "",
+  organisation: "",
+  role: "",
   message: "",
 };
 
@@ -45,7 +45,7 @@ export function ContactForm() {
       next.name = "Please tell us your name.";
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-      next.email = "Enter a valid work email.";
+      next.email = "Enter a valid email address.";
     }
     if (values.message.trim().length < 10) {
       next.message = "A sentence or two helps us come prepared.";
@@ -72,9 +72,13 @@ export function ContactForm() {
           Message received.
         </h2>
         <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-          Thanks, {values.name.split(" ")[0]}. Someone from the team will reply
-          to <span className="text-ink">{values.email}</span> within one business
-          day — usually much sooner.
+          Thanks, {values.name.split(" ")[0]}. A member of the project team will
+          reply to <span className="text-ink">{values.email}</span> within two
+          working days — usually sooner.
+        </p>
+        <p className="mt-3 max-w-sm text-[11px] leading-relaxed text-faint">
+          This demo form validates in your browser and does not store your
+          message. For a guaranteed reply, email {site.email}.
         </p>
         <button
           type="button"
@@ -105,7 +109,7 @@ export function ContactForm() {
             id="name"
             name="name"
             autoComplete="name"
-            placeholder="Maya Chen"
+            placeholder="Your name"
             value={values.name}
             onChange={(event) => setField("name", event.target.value)}
             aria-invalid={Boolean(errors.name)}
@@ -124,14 +128,14 @@ export function ContactForm() {
             htmlFor="email"
             className="mb-2 block text-[12px] font-medium text-muted"
           >
-            Work email <span className="text-volt">*</span>
+            Email <span className="text-volt">*</span>
           </label>
           <input
             id="email"
             name="email"
             type="email"
             autoComplete="email"
-            placeholder="maya@company.com"
+            placeholder="you@example.com"
             value={values.email}
             onChange={(event) => setField("email", event.target.value)}
             aria-invalid={Boolean(errors.email)}
@@ -147,46 +151,47 @@ export function ContactForm() {
 
         <div>
           <label
-            htmlFor="company"
+            htmlFor="organisation"
             className="mb-2 block text-[12px] font-medium text-muted"
           >
-            Company
+            Organisation
           </label>
           <input
-            id="company"
-            name="company"
+            id="organisation"
+            name="organisation"
             autoComplete="organization"
-            placeholder="Northwind"
-            value={values.company}
-            onChange={(event) => setField("company", event.target.value)}
+            placeholder="Municipal body or college"
+            value={values.organisation}
+            onChange={(event) => setField("organisation", event.target.value)}
             className={inputClass}
           />
         </div>
 
         <div>
           <label
-            htmlFor="size"
+            htmlFor="role"
             className="mb-2 block text-[12px] font-medium text-muted"
           >
-            Team size
+            I am a
           </label>
           <div className="relative">
             <select
-              id="size"
-              name="size"
-              value={values.size}
-              onChange={(event) => setField("size", event.target.value)}
+              id="role"
+              name="role"
+              value={values.role}
+              onChange={(event) => setField("role", event.target.value)}
               className={cn(
                 inputClass,
                 "appearance-none pr-9",
-                values.size ? "text-ink" : "text-faint/80",
+                values.role ? "text-ink" : "text-faint/80",
               )}
             >
-              <option value="">Select a range</option>
-              <option value="1-20">1–20 people</option>
-              <option value="21-100">21–100 people</option>
-              <option value="101-500">101–500 people</option>
-              <option value="500+">500+ people</option>
+              <option value="">Select one</option>
+              <option value="citizen">Citizen</option>
+              <option value="officer">Municipal officer</option>
+              <option value="researcher">Researcher or student</option>
+              <option value="developer">Developer</option>
+              <option value="other">Something else</option>
             </select>
             <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-faint" />
           </div>
@@ -197,13 +202,13 @@ export function ContactForm() {
             htmlFor="message"
             className="mb-2 block text-[12px] font-medium text-muted"
           >
-            What are you trying to answer? <span className="text-volt">*</span>
+            What would you like to discuss? <span className="text-volt">*</span>
           </label>
           <textarea
             id="message"
             name="message"
             rows={5}
-            placeholder="We have 40k support tickets and no idea which themes are driving churn..."
+            placeholder="We are exploring a ward pilot, or I would like a walkthrough of the multilingual intake and triage queue..."
             value={values.message}
             onChange={(event) => setField("message", event.target.value)}
             aria-invalid={Boolean(errors.message)}
@@ -227,7 +232,7 @@ export function ContactForm() {
           <a href="/privacy" className="text-muted underline underline-offset-2">
             Privacy Policy
           </a>
-          . No newsletters unless you ask.
+          . This demo form does not send or store data.
         </p>
         <button
           type="submit"

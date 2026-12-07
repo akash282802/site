@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui";
 import { PageHero } from "@/components/page-hero";
+import { site } from "@/lib/site";
 
 export type LegalSection = {
   title: string;
@@ -63,7 +64,7 @@ export function LegalPage({
                 {intro}
               </p>
 
-              <div className="prose-lumen mt-8">
+              <div className="prose-nagarsetu mt-8">
                 {sections.map((section, index) => (
                   <section
                     key={section.title}
@@ -93,12 +94,12 @@ export function LegalPage({
               <div className="mt-12 rounded-xl border border-line bg-surface p-5 text-sm text-muted">
                 Questions about this document? Email{" "}
                 <a
-                  href="mailto:legal@lumen.so"
+                  href={`mailto:${site.email}`}
                   className="text-volt underline-offset-2 hover:underline"
                 >
-                  legal@lumen.so
+                  {site.email}
                 </a>{" "}
-                and a human will reply.
+                and a member of the project team will reply.
               </div>
             </div>
           </div>

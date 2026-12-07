@@ -3,7 +3,11 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { Container, ButtonLink } from "@/components/ui";
 import { DashboardPreview } from "@/components/dashboard-preview";
 
-const assurances = ["14-day free trial", "No credit card", "SOC 2 Type II"];
+const assurances = [
+  "Hindi · Hinglish · English",
+  "Photo, voice & GPS",
+  "Academic prototype",
+];
 
 export function Hero() {
   return (
@@ -14,34 +18,38 @@ export function Hero() {
       <Container>
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <Link
-            href="/blog/designing-for-trust-in-ai-analytics"
+            href="/#evaluation"
             className="group inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.03] py-1 pl-1 pr-3 text-[12px] text-muted transition-colors hover:border-line-strong hover:text-ink"
           >
             <span className="rounded-full bg-volt/15 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.1em] text-volt">
-              New
+              Prototype
             </span>
-            Lumen 3.0 — ask across every channel
+            285 sample complaints across 10 Patna wards
             <ArrowUpRight className="size-3 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-volt" />
           </Link>
 
           <h1 className="mt-7 text-[clamp(2.7rem,7.4vw,5.2rem)] font-semibold leading-[0.99] tracking-[-0.05em] text-ink">
-            Every customer signal.
+            Every civic complaint.
             <br />
-            One <span className="text-volt">clear</span> picture.
+            One <span className="text-volt">clear</span> path.
           </h1>
 
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted sm:text-[17px]">
-            Lumen unifies support tickets, calls, reviews, and product events —
-            then answers the questions your team is already asking. No
-            dashboards to babysit. No data team required.
+            NagarSetu turns a text, voice, or photo report in Hindi, Hinglish, or
+            English into a routed, de-duplicated ticket — assigned to a
+            department with a deadline citizens can track.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/contact" size="lg" arrow>
-              Start free
+              Request a demo
             </ButtonLink>
-            <ButtonLink href="/contact" variant="secondary" size="lg">
-              Book a demo
+            <ButtonLink
+              href="/#how-it-works"
+              variant="secondary"
+              size="lg"
+            >
+              See how it works
             </ButtonLink>
           </div>
 

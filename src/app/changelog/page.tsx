@@ -4,84 +4,75 @@ import { PageHero } from "@/components/page-hero";
 import { CtaBand } from "@/components/cta-band";
 import { Container } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Changelog",
   description:
-    "New releases, improvements, and fixes from the Lumen team — from Lumen 3.0 to new connectors and enterprise controls.",
+    "The NagarSetu build log — multilingual intake, duplicate consolidation, officer dashboard, SLA tracking, and the evaluation harness.",
   alternates: { canonical: "/changelog" },
 };
 
 const releases = [
   {
-    version: "3.0",
-    date: "12 September 2026",
-    tag: "Major release",
-    title: "One query layer for every signal",
+    version: "0.4",
+    date: "November 2026",
+    tag: "Evaluation",
+    title: "Labelled samples and an honest test plan",
     summary:
-      "Calls, tickets, reviews, community posts, and product events now live in a single query layer. Ask one question and Lumen reads across all of them.",
+      "The prototype is consolidated against 285 fictional complaints across ten Patna-area wards, with separate unseen samples reserved for validation.",
     items: [
-      "Cross-channel answers with a unified evidence pack",
-      "Saved answers can now become scheduled alerts in Slack",
-      "New comparison mode: churned vs. retained, by theme",
-      "2× faster retrieval on workspaces with more than 2M conversations",
+      "285 labelled sample complaints, including four spam examples",
+      "Nearby versus distant duplicate scenarios with known distances",
+      "SLA calculations checked against timestamps",
+      "Multilingual, invalid-input, and permission test cases",
+      "Limitations written into the evaluation, not left implicit",
     ],
     latest: true,
   },
   {
-    version: "2.8",
-    date: "21 July 2026",
-    tag: "Performance",
-    title: "Answers that stream, not wait",
-    summary:
-      "The answer card now streams evidence and synthesis as they arrive, so you can start reading before the full response completes.",
-    items: [
-      "Streaming answers with progressive evidence loading",
-      "p95 answer latency down to 3.8 seconds",
-      "Keyboard-first navigation for Ask Lumen (⌘K / Ctrl+K)",
-      "Answer history is now searchable for 12 months on Team",
-    ],
-  },
-  {
-    version: "2.6",
-    date: "30 May 2026",
+    version: "0.3",
+    date: "October 2026",
     tag: "Product",
-    title: "Trust, built into the interface",
+    title: "Officer dashboard and SLA clock",
     summary:
-      "A redesign focused on verifiability: every claim carries its sources, uncertainty is stated plainly, and correcting a theme is one click.",
+      "Priority queues, geographic hotspots, ward charts, overdue tickets, and timestamp-based SLA breaches land in one operational view.",
     items: [
-      "Evidence packs on every answer, enforced at the schema level",
-      "A dedicated low-signal state instead of false confidence",
-      "“This is wrong” corrections routed to a shared review queue",
-      "Theme pages now show coverage, volume, and sentiment together",
+      "Triage queue sorted by severity and repeated reports",
+      "Map hotspots and ward-level category charts",
+      "Department assignment with configurable SLA hours",
+      "Citizen status timeline from filed to resolved",
+      "Escalation view for overdue and high-severity issues",
     ],
   },
   {
-    version: "2.4",
-    date: "18 March 2026",
-    tag: "Security",
-    title: "EU data residency, SCIM, and audit exports",
+    version: "0.2",
+    date: "September 2026",
+    tag: "Engineering",
+    title: "Multilingual intake and duplicate merge",
     summary:
-      "Enterprise controls for teams with strict data requirements: choose where your data lives and automate access management.",
+      "Text, photo, voice, and GPS reports connect to classification, ward matching, and union-find consolidation of nearby duplicates.",
     items: [
-      "EU data residency in Frankfurt, alongside US-East",
-      "SCIM 2.0 provisioning for Okta and Entra ID",
-      "Audit log export to S3 and Snowflake",
-      "Configurable retention from 30 days to 3 years",
+      "Hindi, Hinglish, and English intake",
+      "Explainable category and 1–3 severity with a short reason",
+      "Haversine ward matching against sampled ward centroids",
+      "70-metre, seven-day duplicate window with text similarity",
+      "Union-find merge that keeps every original report linked",
     ],
   },
   {
-    version: "2.2",
-    date: "4 February 2026",
-    tag: "Integrations",
-    title: "Calls, reviews, and warehouses",
+    version: "0.1",
+    date: "August 2026",
+    tag: "Prototype",
+    title: "First end-to-end civic workflow",
     summary:
-      "Four new connectors bring voice and public sentiment into the same picture as your support conversations.",
+      "A citizen report becomes a ticket with a category, ward, department, deadline, and a unique identifier the citizen can track.",
     items: [
-      "Gong and Zoom call transcript connectors",
-      "Trustpilot and G2 review connectors",
-      "Snowflake reverse-ETL for themes and account scores",
-      "Webhook events for new high-risk themes",
+      "Guided complaint intake with follow-up questions",
+      "Spam and irrelevant submission rejection",
+      "Unique ticket identifier and acknowledgement",
+      "Rule-based SLA fallback when a model is uncertain",
+      "Initial officer list view for assigned complaints",
     ],
   },
 ];
@@ -91,14 +82,14 @@ export default function ChangelogPage() {
     <>
       <PageHero
         eyebrow="Changelog"
-        title="What we shipped, and why."
-        description="Small improvements every week. A few big swings every year. Here is the record."
+        title="What we built, and what changed."
+        description="The project log: intake, triage, consolidation, dashboard, and evaluation. Small iterations, written down as the prototype moves."
       >
         <a
-          href="mailto:hello@lumen.so?subject=Changelog%20updates"
+          href={`mailto:${site.email}?subject=NagarSetu%20project%20updates`}
           className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-[12.5px] text-ink transition-colors hover:bg-white/[0.05]"
         >
-          Get updates by email
+          Ask for project updates
           <ArrowUpRight className="size-3.5" />
         </a>
       </PageHero>
@@ -108,17 +99,18 @@ export default function ChangelogPage() {
           <div className="grid gap-10 lg:grid-cols-[0.55fr_1.45fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">
-                Release cadence
+                Build cadence
               </p>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
-                We ship continuously and write it down monthly. Breaking changes
-                are announced at least 30 days in advance.
+                The prototype develops in phases: intake and classification
+                first, then officer controls, persistence, and evaluation. Each
+                milestone keeps the previous workflow reproducible.
               </p>
               <div className="mt-6 flex flex-col gap-2 font-mono text-[10.5px] text-faint">
-                <span>5 releases · 2026</span>
+                <span>4 milestones · 2026</span>
                 <span className="flex items-center gap-2 text-volt">
                   <span className="size-1.5 rounded-full bg-volt" />
-                  All systems operational
+                  Academic prototype
                 </span>
               </div>
             </div>
@@ -172,11 +164,13 @@ export default function ChangelogPage() {
       </section>
 
       <CtaBand
-        title="The next release needs your questions."
-        description="Start a trial, use the product in anger, and tell us what is missing. Our roadmap still starts with a customer conversation."
-        primaryLabel="Start free trial"
-        secondaryLabel="Send feedback"
-        secondaryHref="/contact"
+        eyebrow="Follow the build"
+        title="The next milestone starts with a conversation."
+        description="If you work in a ward office, a municipal body, or a civic research group, tell us what the prototype would need to be useful to you."
+        primaryLabel="Talk to the team"
+        secondaryLabel="Read field notes"
+        secondaryHref="/blog"
+        note="Academic prototype · Fictional data · MIT Muzaffarpur"
       />
     </>
   );

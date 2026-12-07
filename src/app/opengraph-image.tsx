@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Lumen — customer intelligence for teams who ship. Every customer signal, one clear picture.";
+  "NagarSetu — AI-powered multilingual civic grievance redressal. Every civic complaint, one clear path.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -40,36 +40,52 @@ export default function OpengraphImage() {
                 width: 44,
                 height: 44,
                 display: "flex",
-                alignItems: "flex-end",
+                flexDirection: "column",
+                alignItems: "center",
                 justifyContent: "center",
-                gap: 4,
-                paddingBottom: 11,
               }}
             >
               <div
                 style={{
-                  width: 6,
-                  height: 12,
+                  width: 27,
+                  height: 14,
+                  border: "2.6px solid #0b1204",
+                  borderBottom: "none",
+                  borderRadius: "14px 14px 0 0",
+                }}
+              />
+              <div
+                style={{
+                  width: 34,
+                  height: 3,
                   borderRadius: 3,
                   backgroundColor: "#0b1204",
                 }}
               />
               <div
                 style={{
-                  width: 6,
-                  height: 19,
-                  borderRadius: 3,
-                  backgroundColor: "#0b1204",
+                  display: "flex",
+                  gap: 19,
+                  marginTop: 1.5,
                 }}
-              />
-              <div
-                style={{
-                  width: 6,
-                  height: 26,
-                  borderRadius: 3,
-                  backgroundColor: "#0b1204",
-                }}
-              />
+              >
+                <div
+                  style={{
+                    width: 3,
+                    height: 6.5,
+                    borderRadius: 3,
+                    backgroundColor: "#0b1204",
+                  }}
+                />
+                <div
+                  style={{
+                    width: 3,
+                    height: 6.5,
+                    borderRadius: 3,
+                    backgroundColor: "#0b1204",
+                  }}
+                />
+              </div>
             </div>
           </div>
           <div
@@ -80,7 +96,7 @@ export default function OpengraphImage() {
               letterSpacing: "-0.04em",
             }}
           >
-            lumen
+            NagarSetu
           </div>
           <div
             style={{
@@ -91,7 +107,7 @@ export default function OpengraphImage() {
               color: "#9ba4ac",
             }}
           >
-            Customer intelligence
+            Civic grievance redressal
           </div>
         </div>
 
@@ -116,7 +132,7 @@ export default function OpengraphImage() {
                 backgroundColor: "#cdf76d",
               }}
             />
-            For teams who ship
+            For citizens and city teams
           </div>
           <div
             style={{
@@ -128,8 +144,8 @@ export default function OpengraphImage() {
               flexDirection: "column",
             }}
           >
-            <span>Every customer signal.</span>
-            <span style={{ color: "#cdf76d" }}>One clear picture.</span>
+            <span>Every civic complaint.</span>
+            <span style={{ color: "#cdf76d" }}>One clear path.</span>
           </div>
         </div>
 
@@ -144,8 +160,8 @@ export default function OpengraphImage() {
             color: "#9ba4ac",
           }}
         >
-          <span>lumen.so</span>
-          <span>Support tickets · Calls · Reviews · Product events</span>
+          <span>nagarsetu.in</span>
+          <span>Text · Voice · Photo · Location</span>
         </div>
       </div>
     ),

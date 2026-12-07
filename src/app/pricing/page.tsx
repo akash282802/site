@@ -8,20 +8,20 @@ import { CtaBand } from "@/components/cta-band";
 import { Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { comparison } from "@/lib/pricing";
-import { pricingFaqs } from "@/lib/faqs";
+import { pilotFaqs } from "@/lib/faqs";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Pilot & rollout",
   description:
-    "Simple workspace pricing for customer intelligence. Start free, then choose Team or Scale. Every plan includes unlimited questions and the full analysis engine.",
+    "How NagarSetu could move from an academic prototype to a supervised ward pilot and, later, a city rollout. No paid plans — the prototype is a research project.",
   alternates: { canonical: "/pricing" },
 };
 
 const included = [
-  "Unlimited questions",
-  "SOC 2 Type II",
-  "No per-answer fees",
-  "Cancel anytime",
+  "Academic prototype",
+  "Fictional test data",
+  "No paid plans",
+  "Open to collaboration",
 ];
 
 function Cell({ value }: { value: string | boolean }) {
@@ -34,13 +34,13 @@ function Cell({ value }: { value: string | boolean }) {
   return <span className="text-[12.5px] text-muted">{value}</span>;
 }
 
-export default function PricingPage() {
+export default function RolloutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Pricing"
-        title="Pricing that rewards clarity, not confusion."
-        description="One flat workspace price. Unlimited questions. Every plan includes the full analysis engine — no per-answer meters, no surprise overages."
+        eyebrow="Pilot & rollout"
+        title="A ward pilot before a city rollout."
+        description="NagarSetu is an academic prototype today. This page describes the path a municipal partner would follow — and the work that still has to happen before public use."
       >
         <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           {included.map((item) => (
@@ -65,41 +65,42 @@ export default function PricingPage() {
         <Container>
           <Reveal>
             <SectionHeading
-              eyebrow="Compare plans"
-              title="Every detail, side by side"
-              description="Start small and move up when the questions get bigger. You can change plans at any time."
+              eyebrow="Compare stages"
+              title="What changes at each stage"
+              description="The prototype demonstrates a workflow. A pilot adds real reference data and supervised officers. A city rollout adds production governance and integration."
             />
           </Reveal>
 
           <Reveal delay={100}>
             <div className="mt-10 overflow-x-auto rounded-2xl border border-line bg-surface">
-              <table className="w-full min-w-[680px] border-collapse text-left">
+              <table className="w-full min-w-[720px] border-collapse text-left">
                 <caption className="sr-only">
-                  Feature comparison across Starter, Team, and Scale plans
+                  Capability comparison across prototype, ward pilot, and city
+                  rollout stages
                 </caption>
                 <thead>
                   <tr className="border-b border-line">
                     <th
                       scope="col"
-                      className="w-[38%] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.12em] text-faint"
+                      className="w-[34%] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.12em] text-faint"
                     >
-                      Features
+                      Capability
                     </th>
                     {[
-                      { name: "Starter", note: "$0" },
-                      { name: "Team", note: "from $199/mo" },
-                      { name: "Scale", note: "from $599/mo" },
-                    ].map((plan) => (
+                      { name: "Prototype", note: "now" },
+                      { name: "Ward pilot", note: "proposed" },
+                      { name: "City rollout", note: "later" },
+                    ].map((stage) => (
                       <th
-                        key={plan.name}
+                        key={stage.name}
                         scope="col"
                         className="px-5 py-4 text-center"
                       >
                         <span className="block text-sm font-semibold text-ink">
-                          {plan.name}
+                          {stage.name}
                         </span>
                         <span className="mt-0.5 block font-mono text-[9.5px] text-faint">
-                          {plan.note}
+                          {stage.note}
                         </span>
                       </th>
                     ))}
@@ -129,13 +130,13 @@ export default function PricingPage() {
                             {row.label}
                           </th>
                           <td className="px-5 py-3.5 text-center">
-                            <Cell value={row.starter} />
+                            <Cell value={row.prototype} />
                           </td>
                           <td className="bg-volt/[0.025] px-5 py-3.5 text-center">
-                            <Cell value={row.team} />
+                            <Cell value={row.pilot} />
                           </td>
                           <td className="px-5 py-3.5 text-center">
-                            <Cell value={row.scale} />
+                            <Cell value={row.city} />
                           </td>
                         </tr>
                       ))}
@@ -146,14 +147,14 @@ export default function PricingPage() {
             </div>
           </Reveal>
           <p className="mt-4 text-center text-[11.5px] text-faint">
-            Need something custom?{" "}
+            Want to discuss a supervised pilot?{" "}
             <a
               href="/contact"
               className="text-volt underline-offset-2 hover:underline"
             >
-              Talk to our team
-            </a>{" "}
-            about Enterprise pricing.
+              Talk to the project team
+            </a>
+            .
           </p>
         </Container>
       </section>
@@ -163,23 +164,27 @@ export default function PricingPage() {
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <Reveal>
               <div>
-                <span className="eyebrow">Billing FAQ</span>
+                <span className="eyebrow">Pilot FAQ</span>
                 <h2 className="mt-4 text-3xl font-semibold leading-[1.1] tracking-[-0.035em] text-ink sm:text-4xl">
-                  The fine print, minus the fine print.
+                  The honest version, before the deck.
                 </h2>
               </div>
             </Reveal>
             <Reveal delay={100}>
-              <FaqList items={pricingFaqs} />
+              <FaqList items={pilotFaqs} />
             </Reveal>
           </div>
         </Container>
       </section>
 
       <CtaBand
-        title="Try it on your own data."
-        description="Connect a source, ask a real question, and see the answer with receipts. The trial is free and setup takes minutes."
-        secondaryLabel="Compare with sales"
+        eyebrow="Start with a conversation"
+        title="Bring a ward's real workflow."
+        description="Tell us how complaints reach your office today. We will show you the prototype on fictional data, then map the gaps honestly."
+        primaryLabel="Talk to the team"
+        secondaryLabel="Read the scope"
+        secondaryHref="/#evaluation"
+        note="Academic prototype · Fictional data · MIT Muzaffarpur"
       />
     </>
   );

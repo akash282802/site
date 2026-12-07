@@ -16,15 +16,22 @@ export function Logo({
         focusable="false"
       >
         <rect width="28" height="28" rx="8.5" fill="var(--color-volt)" />
-        <g fill="var(--color-volt-ink)">
-          <rect x="6.4" y="15" width="3.4" height="7.2" rx="1.7" />
-          <rect x="12.3" y="10.4" width="3.4" height="11.8" rx="1.7" />
-          <rect x="18.2" y="5.8" width="3.4" height="16.4" rx="1.7" />
+        <g
+          fill="none"
+          stroke="var(--color-volt-ink)"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+        >
+          <path d="M5 18.4h18" />
+          <path d="M7.2 18.4c0-5.5 3-8.9 6.8-8.9s6.8 3.4 6.8 8.9" />
+          <path d="M9 18.4v4.4" />
+          <path d="M19 18.4v4.4" />
+          <path d="M14 9.6v8.8" strokeWidth="1.4" />
         </g>
       </svg>
       {markOnly ? null : (
-        <span className="text-[19px] font-semibold tracking-[-0.045em] text-ink">
-          lumen
+        <span className="text-[18.5px] font-semibold tracking-[-0.045em] text-ink">
+          NagarSetu
         </span>
       )}
     </span>

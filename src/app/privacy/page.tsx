@@ -4,7 +4,7 @@ import { LegalPage, type LegalSection } from "@/components/legal-page";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Lumen Labs collects, uses, and protects data — including commitments on AI training, retention, and international transfers.",
+    "How the NagarSetu academic project handles information on this website and in the prototype, including fictional test data, contact messages, and AI processing.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -12,86 +12,89 @@ const sections: LegalSection[] = [
   {
     title: "Who we are",
     paragraphs: [
-      "Lumen is operated by Lumen Labs, Inc., a Delaware corporation with offices in San Francisco and Amsterdam. In this policy, “Lumen,” “we,” “us,” and “our” refer to Lumen Labs, Inc. “You” refers to the person or organization using our website and services.",
-      "If you are a customer of one of our business customers, that organization is the controller of your data and we act as its processor. Please contact them first for requests about your personal information.",
+      "NagarSetu is an academic project in the Department of Information Technology at Muzaffarpur Institute of Technology, Muzaffarpur. In this policy, “NagarSetu,” “the project,” “we,” “us,” and “our” refer to the student project team and its academic guide.",
+      "This policy covers this website and the demonstration prototype. It does not describe a deployed municipal service, because no such deployment exists.",
+    ],
+  },
+  {
+    title: "Scope of this policy",
+    paragraphs: [
+      "The website is a project showcase. The prototype is evaluated on fictional complaint data. We do not operate a public grievance portal, process real citizen complaints, or connect to live government systems.",
+      "If you are looking for an official municipal grievance channel, please use the service provided by your local authority.",
     ],
   },
   {
     title: "What we collect",
     paragraphs: [
-      "We collect three categories of information, and we try to collect as little as possible.",
+      "The contact form on this website validates input in your browser and does not send or store the message. If you choose to email us, we receive the address and content you send.",
+      "We do not run advertising trackers on this site. Our hosting and infrastructure providers may process standard technical logs, such as request time, browser type, and approximate region, to keep the site available and secure.",
     ],
     items: [
-      "Account information: your name, work email, company, role, and billing details when you create a workspace or talk to sales.",
-      "Customer content: the conversations, tickets, reviews, call transcripts, and metadata you connect to Lumen. This content belongs to you.",
-      "Usage and device data: pages viewed, features used, approximate location derived from IP, browser type, and diagnostic logs used to keep the service reliable and secure.",
+      "Correspondence: your name, email address, organisation, and the content of your message.",
+      "Technical logs: request metadata retained by hosting and infrastructure providers for reliability and security.",
+      "No account data: the website has no user accounts, payments, or subscriptions.",
+    ],
+  },
+  {
+    title: "Fictional test data",
+    paragraphs: [
+      "The prototype uses fictional complaint records for development and evaluation. These records are created for testing and do not describe real people or real incidents.",
+      "We do not collect real citizen complaint data during academic testing. If a future supervised pilot uses partner data, it will be governed by a separate written data processing arrangement with the partner.",
     ],
   },
   {
     title: "How we use information",
     paragraphs: [
-      "We use account information to provide the service, respond to requests, process payments, and send operational messages. We use customer content only to deliver the features you request — search, analysis, summaries, and alerts. We use usage data in aggregate to understand reliability, prioritize improvements, and prevent abuse.",
-      "We do not sell personal information. We do not use your customer content to train shared or third-party AI models. We do not use it for advertising.",
+      "We use correspondence to reply to your question, arrange a walkthrough, discuss academic collaboration, or improve the project's documentation. We use technical logs to keep the site available, diagnose failures, and prevent abuse.",
+      "We do not sell personal information, use it for advertising, or use contact messages to train shared models.",
     ],
   },
   {
-    title: "Legal bases for processing",
+    title: "AI and model providers",
     paragraphs: [
-      "Where the GDPR or similar law applies, we process personal data on the following bases: performance of a contract (providing the service you signed up for), legitimate interests (security, product improvement, and business operations, balanced against your rights), consent (marketing communications and optional cookies), and legal obligation (tax, accounting, and lawful requests).",
+      "The prototype uses configurable language and vision models to interpret complaints, with a keyword-rule fallback. During academic testing, prompts and responses are based on fictional data.",
+      "Where a third-party model provider is used, we configure it under the provider's terms and do not permit the provider to use project content for shared model training. Model behaviour can be wrong, and the prototype is designed to show its reasoning and accept correction.",
     ],
   },
   {
-    title: "AI and model training",
+    title: "Sharing",
     paragraphs: [
-      "Lumen uses machine learning models to analyze customer conversations. Models that process your content run within your isolated workspace. Prompts and retrieved passages are not retained by third-party model providers for training, and our commercial agreements prohibit it.",
-      "We may fine-tune workspace-specific classifiers on your data at your request. Those classifiers are scoped to your workspace, are not shared with other customers, and are deleted when your workspace is deleted.",
-    ],
-  },
-  {
-    title: "Sharing and subprocessors",
-    paragraphs: [
-      "We share information with vendors who help us run the service: cloud hosting, model inference, payments, email delivery, and support tooling. Each is bound by a data processing agreement with confidentiality, security, and deletion obligations at least as strict as this policy.",
-      "A current list of subprocessors is available to customers on request. We provide notice before adding a subprocessor that processes customer content. We may also disclose information when required by law, after assessing the request and, where permitted, notifying you.",
+      "We share information only with service providers that help us run the website and prototype — for example, hosting, model inference, and email delivery. These providers are bound by their own terms and, where applicable, data processing agreements.",
+      "We may disclose information if required by law, after assessing the request and, where permitted, notifying the person concerned. We do not sell or rent personal information.",
     ],
   },
   {
     title: "Retention",
     paragraphs: [
-      "Customer content is retained according to your plan and workspace settings, from 30 days to three years. When you delete a conversation, it is removed from active systems within 24 hours and from encrypted backups within 30 days. Account and billing records are retained for as long as required by law.",
-      "After a workspace is deleted, customer content is purged from production systems within 30 days. Encrypted backups rotate out within 90 days.",
+      "Email correspondence is retained for as long as needed to handle the request and document the project's academic work. You can ask us to delete it sooner.",
+      "Fictional test records and evaluation outputs are retained for the duration of the academic project and may be reset or regenerated during development. Technical logs follow the retention settings of our hosting providers.",
     ],
   },
   {
     title: "Security",
     paragraphs: [
-      "We encrypt data in transit with TLS 1.2 or higher and at rest with AES-256. Workspaces are logically isolated, access is role-based and logged, and production access requires hardware-backed multi-factor authentication. We are SOC 2 Type II certified and test our controls through independent audits and regular penetration testing.",
-      "No system is perfectly secure. If we become aware of a breach affecting your data, we will notify you without undue delay and in accordance with applicable law.",
-    ],
-  },
-  {
-    title: "International transfers",
-    paragraphs: [
-      "We offer data residency in the United States and the European Union. Where data is transferred outside its region, we rely on the EU Standard Contractual Clauses and the UK Addendum, together with supplementary technical measures such as encryption and key isolation.",
+      "We use reasonable technical and organisational measures to protect the information we hold, including access control, encrypted connections, and limited retention. No system is perfectly secure.",
+      "The prototype does not yet include production officer authentication, rate limiting, or a full accessibility review. These are planned improvements before any public use, as stated in the project scope.",
     ],
   },
   {
     title: "Your rights",
     paragraphs: [
-      "Depending on your location, you may have the right to access, correct, delete, export, or restrict the processing of your personal information, and to object to certain processing. You can exercise most of these rights directly from workspace settings or by emailing privacy@lumen.so. We will respond within 30 days.",
-      "You may also lodge a complaint with your local supervisory authority. We would appreciate the chance to resolve it first.",
+      "Depending on your location, you may have the right to access, correct, delete, or restrict the processing of your personal information, and to object to certain processing. To exercise a right, email hello@nagarsetu.in.",
+      "We will respond within a reasonable period. If you are not satisfied, you may contact the appropriate supervisory authority or the institution through which the project is conducted.",
     ],
   },
   {
-    title: "Cookies and analytics",
+    title: "Children",
     paragraphs: [
-      "Our marketing site uses a small number of first-party cookies and privacy-preserving analytics to understand which pages are useful. We do not use cross-site advertising trackers. You can block cookies in your browser without losing access to the site.",
+      "This website and prototype are not directed to children under 16. We do not knowingly collect personal information from children. If you believe a child has sent us personal information, contact us and we will delete it.",
     ],
   },
   {
     title: "Changes and contact",
     paragraphs: [
-      "We will post any material changes to this policy on this page and, for workspace owners, notify you by email at least 30 days before they take effect. Continued use after the effective date constitutes acceptance.",
-      "For privacy questions, contact privacy@lumen.so or write to Lumen Labs, Inc., Attn: Privacy, 548 Market Street, San Francisco, CA 94104, USA.",
+      "We may update this policy as the project develops. Material changes will be posted on this page with a new effective date.",
+      "For privacy questions, email hello@nagarsetu.in or write to the Department of Information Technology, Muzaffarpur Institute of Technology, Muzaffarpur, Bihar, India.",
     ],
   },
 ];
@@ -100,8 +103,8 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="1 November 2026"
-      intro="This policy explains what Lumen collects, how we use it, and the choices you have. It applies to our website, product, and any conversation you have with our team. We wrote it to be read, not to be survived."
+      updated="1 December 2026"
+      intro="This policy explains what the NagarSetu academic project collects on this website, how the prototype handles fictional test data, and the choices you have. It is written to be read, not to be survived."
       sections={sections}
     />
   );

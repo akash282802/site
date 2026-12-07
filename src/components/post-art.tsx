@@ -8,25 +8,25 @@ const categoryMeta: Record<
   Research: {
     color: "#c4b5fd",
     monogram: "R",
-    stat: "4,800 conversations read",
+    stat: "285 sample complaints",
     index: "01",
   },
   Engineering: {
     color: "#8ad7ff",
     monogram: "E",
-    stat: "p95 · 3.8 seconds",
+    stat: "70 m · 7-day window",
     index: "02",
   },
-  Playbook: {
+  Design: {
     color: "#cdf76d",
-    monogram: "P",
-    stat: "4 question shapes",
+    monogram: "D",
+    stat: "3 languages",
     index: "03",
   },
-  Product: {
+  "Field notes": {
     color: "#f2cf8a",
-    monogram: "P",
-    stat: "100% with evidence",
+    monogram: "F",
+    stat: "10 Patna wards",
     index: "04",
   },
 };
@@ -76,7 +76,7 @@ export function PostArt({
             {category}
           </span>
           <span className="font-mono text-[9px] text-white/25">
-            Lumen / {meta.index}
+            nagarsetu / {meta.index}
           </span>
         </div>
 

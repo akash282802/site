@@ -95,7 +95,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     },
     publisher: {
       "@type": "Organization",
-      name: "Lumen Labs, Inc.",
+      name: "NagarSetu",
     },
   };
 
@@ -167,7 +167,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div className="pb-20">
           <Container>
             <div className="mx-auto max-w-3xl">
-              <div className="prose-lumen">
+              <div className="prose-nagarsetu">
                 {post.content.map((block, index) => (
                   <Block key={index} block={block} />
                 ))}
@@ -186,12 +186,12 @@ export default async function BlogPostPage({ params }: PageProps) {
                       Written by {post.author.name}
                     </p>
                     <p className="text-[11.5px] text-faint">
-                      {post.author.role} at Lumen
+                      {post.author.role} · NagarSetu
                     </p>
                   </div>
                 </div>
                 <a
-                  href="mailto:hello@lumen.so"
+                  href="mailto:hello@nagarsetu.in"
                   className="inline-flex items-center gap-1.5 text-[13px] font-medium text-volt transition-opacity hover:opacity-80"
                 >
                   Reply by email
@@ -229,11 +229,13 @@ export default async function BlogPostPage({ params }: PageProps) {
       </section>
 
       <CtaBand
+        eyebrow="See the workflow"
         title="Put these ideas to work."
-        description="Ask your first real question on your own customer data. Ten minutes to connect, no credit card to start."
-        primaryLabel="Start free trial"
-        secondaryLabel="Browse the blog"
+        description="Walk through the multilingual intake, duplicate merge, and officer dashboard on fictional data — then tell us what a real ward would need."
+        primaryLabel="Request a walkthrough"
+        secondaryLabel="Browse field notes"
         secondaryHref="/blog"
+        note="Academic prototype · Fictional data · MIT Muzaffarpur"
       />
     </>
   );

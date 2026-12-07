@@ -5,9 +5,9 @@ import { CtaBand } from "@/components/cta-band";
 import { Container } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Field notes",
   description:
-    "Essays and field notes from the Lumen team on customer research, AI analytics, support operations, and building products people trust.",
+    "Essays and build notes from the NagarSetu team on multilingual intake, civic triage, duplicate consolidation, and honest evaluation.",
   alternates: { canonical: "/blog" },
 };
 
@@ -15,9 +15,9 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        eyebrow="The Lumen blog"
-        title="Notes on listening at scale."
-        description="Essays on customer research, AI that earns trust, and the unglamorous work of turning conversations into decisions."
+        eyebrow="NagarSetu field notes"
+        title="Notes on building a civic bridge."
+        description="Essays on multilingual complaints, explainable triage, geospatial matching, and the unglamorous work of turning reports into work someone can close."
       />
 
       <section className="pb-20 sm:pb-24">
@@ -27,10 +27,12 @@ export default function BlogPage() {
       </section>
 
       <CtaBand
-        title="Reading is good. Asking is better."
-        description="Put your own customer conversations in front of Lumen and ask the question your next roadmap depends on."
-        primaryLabel="Start free trial"
-        secondaryLabel="Book a walkthrough"
+        eyebrow="From notes to workflow"
+        title="Reading is good. Seeing it is better."
+        description="Walk through the multilingual intake, duplicate merge, and officer dashboard on fictional data — then tell us what a real ward would need."
+        primaryLabel="Request a walkthrough"
+        secondaryLabel="Talk to the team"
+        note="Academic prototype · Fictional data · MIT Muzaffarpur"
       />
     </>
   );

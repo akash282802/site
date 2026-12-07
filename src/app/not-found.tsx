@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Product", href: "/#product" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Blog", href: "/blog" },
+  { label: "Platform", href: "/#platform" },
+  { label: "Rollout", href: "/pricing" },
+  { label: "Field notes", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -26,12 +26,11 @@ export default function NotFound() {
             404
           </span>
           <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-6xl">
-            This page went dark.
+            This road doesn&apos;t cross here.
           </h1>
           <p className="mt-5 text-[15px] leading-relaxed text-muted">
-            The link may be old, the page may have moved, or a customer
-            conversation may have taken an unexpected turn. Let&apos;s get you
-            back to a useful question.
+            The link may be old, the page may have moved, or a complaint may have
+            taken an unexpected turn. Let&apos;s get you back to the bridge.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -39,7 +38,7 @@ export default function NotFound() {
               Back to home
             </ButtonLink>
             <ButtonLink href="/contact" variant="secondary" size="lg">
-              Contact support
+              Contact the team
             </ButtonLink>
           </div>
 
@@ -64,7 +63,7 @@ export default function NotFound() {
             className="mt-8 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-faint transition-colors hover:text-muted"
           >
             <ArrowLeft className="size-3" />
-            Or browse the blog
+            Or read the field notes
           </Link>
         </div>
       </Container>

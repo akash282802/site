@@ -2,42 +2,42 @@ import { Container, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 
 const stats = [
-  { value: "12,000+", label: "teams asking better questions" },
-  { value: "38%", label: "faster median resolution time" },
-  { value: "3.8s", label: "median time to insight" },
-  { value: "99.99%", label: "uptime over the last 12 months" },
+  { value: "285", label: "sample complaints in the test set" },
+  { value: "10", label: "Patna-area wards mapped" },
+  { value: "7 days", label: "window for merging duplicates" },
+  { value: "3", label: "severity levels, not one flat queue" },
 ];
 
-const testimonials = [
+const audiences = [
   {
-    company: "Northwind",
+    label: "Citizens",
+    metric: "3 languages",
     quote:
-      "We replaced a quarterly survey, a spreadsheet, and two dashboards with one question box. Our CS team now walks into renewals knowing exactly what changed.",
-    name: "Maya Chen",
-    role: "VP Customer Experience",
-    initials: "MC",
+      "Report once in Hindi, Hinglish, or English. Add a photo, a voice note, and a location — then follow the same ticket until it closes.",
+    name: "Citizen experience",
+    role: "Text · voice · photo · GPS",
+    initials: "C",
     avatar: "#c4b5fd",
-    metric: "38% faster resolution",
   },
   {
-    company: "Kite",
+    label: "Ward officers",
+    metric: "1 merged queue",
     quote:
-      "The first answer Lumen gave us contradicted our roadmap. It was right. That single question saved us a full quarter of building the wrong thing.",
-    name: "Jonas Weber",
-    role: "Head of Product",
-    initials: "JW",
+      "Fourteen duplicate drain reports become one issue with a count. Hotspots, breaches, and overdue tickets sit in the same view before the morning meeting.",
+    name: "Officer workspace",
+    role: "Priority queue · map · SLA clock",
+    initials: "WO",
     avatar: "#8ad7ff",
-    metric: "6 weeks saved per quarter",
   },
   {
-    company: "Fieldnote",
+    label: "Department heads",
+    metric: "SLA on every issue",
     quote:
-      "I ask Lumen before standup. It surfaces the thing forty customers complained about overnight that no one had tagged yet. That used to take a week.",
-    name: "Priya Raman",
-    role: "Support Lead",
-    initials: "PR",
+      "Every issue carries a department, a deadline, and a running clock. Ward charts show where workload is piling up — and what actually got closed.",
+    name: "Operations view",
+    role: "Ward charts · escalation · closures",
+    initials: "DH",
     avatar: "#cdf76d",
-    metric: "4.9/5 CSAT",
   },
 ];
 
@@ -69,50 +69,50 @@ export function StatsBand() {
   );
 }
 
-export function Testimonials() {
+export function WhoItServes() {
   return (
-    <section id="customers" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="impact" className="scroll-mt-24 py-20 sm:py-28">
       <Container>
         <Reveal>
           <SectionHeading
-            eyebrow="Customers"
-            title="The teams closest to customers move fastest"
-            description="Lumen is where support, product, and success teams go when they need the truth — not another dashboard."
+            eyebrow="Who it serves"
+            title="One bridge, three points of view"
+            description="Citizens need acknowledgement. Officers need prioritisation. Departments need accountability. The same ticket serves all three."
           />
         </Reveal>
 
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
-          {testimonials.map((testimonial, index) => (
-            <Reveal key={testimonial.name} delay={index * 90}>
+          {audiences.map((audience, index) => (
+            <Reveal key={audience.label} delay={index * 90}>
               <figure className="panel panel-hover flex h-full flex-col p-6">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2 text-[13px] font-semibold tracking-tight text-ink/70">
                     <span className="flex size-5 items-center justify-center rounded bg-white/[0.06] font-mono text-[9px] text-volt">
-                      {testimonial.company.charAt(0)}
+                      {audience.label.charAt(0)}
                     </span>
-                    {testimonial.company}
+                    {audience.label}
                   </span>
-                  <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-volt/80">
-                    {testimonial.metric}
+                  <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-volt/80">
+                    {audience.metric}
                   </span>
                 </div>
 
                 <blockquote className="mt-6 flex-1 text-[15px] leading-relaxed text-ink/90">
-                  &ldquo;{testimonial.quote}&rdquo;
+                  {audience.quote}
                 </blockquote>
 
                 <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
                   <span
                     className="flex size-9 items-center justify-center rounded-full text-[10px] font-semibold text-canvas"
-                    style={{ background: testimonial.avatar }}
+                    style={{ background: audience.avatar }}
                   >
-                    {testimonial.initials}
+                    {audience.initials}
                   </span>
                   <div>
                     <p className="text-[13px] font-medium text-ink">
-                      {testimonial.name}
+                      {audience.name}
                     </p>
-                    <p className="text-[11px] text-faint">{testimonial.role}</p>
+                    <p className="text-[11px] text-faint">{audience.role}</p>
                   </div>
                 </figcaption>
               </figure>

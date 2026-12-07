@@ -1,17 +1,21 @@
 import { Container, ButtonLink } from "@/components/ui";
 
 export function CtaBand({
+  eyebrow = "Your next answer is waiting",
   title = "Stop guessing. Start asking.",
   description = "Bring every customer conversation into one place, then ask the questions that move your roadmap. Ten minutes to set up. A much shorter path to clarity.",
   primaryLabel = "Start free trial",
   secondaryLabel = "Talk to a human",
   secondaryHref = "/contact",
+  note = "14-day trial · No credit card · Cancel anytime",
 }: {
+  eyebrow?: string;
   title?: string;
   description?: string;
   primaryLabel?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
+  note?: string;
 }) {
   return (
     <section className="py-20 sm:py-28">
@@ -31,7 +35,7 @@ export function CtaBand({
           />
 
           <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-6">
-            <span className="eyebrow">Your next answer is waiting</span>
+            <span className="eyebrow">{eyebrow}</span>
             <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.04em] text-ink sm:text-5xl">
               {title}
             </h2>
@@ -52,7 +56,7 @@ export function CtaBand({
               </ButtonLink>
             </div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
-              14-day trial · No credit card · Cancel anytime
+              {note}
             </p>
           </div>
         </div>

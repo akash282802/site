@@ -7,7 +7,7 @@ import { Menu, X } from "lucide-react";
 import { Container, ButtonLink } from "@/components/ui";
 import { Logo } from "@/components/logo";
 import { cn } from "@/lib/cn";
-import { primaryNav } from "@/lib/site";
+import { primaryNav, site } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -48,7 +48,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-8">
             <Link
               href="/"
-              aria-label="Lumen home"
+              aria-label={`${site.name} home`}
               className="rounded-md"
               onClick={() => setOpen(false)}
             >
@@ -76,11 +76,8 @@ export function SiteHeader() {
           </div>
 
           <div className="hidden items-center gap-2 sm:flex">
-            <ButtonLink href="/contact" variant="ghost" size="sm">
-              Book a demo
-            </ButtonLink>
             <ButtonLink href="/contact" size="sm" arrow>
-              Start free
+              Request a demo
             </ButtonLink>
           </div>
 
@@ -126,20 +123,20 @@ export function SiteHeader() {
                 className="w-full"
                 onClick={() => setOpen(false)}
               >
-                Start free
+                Request a demo
               </ButtonLink>
               <ButtonLink
-                href="/contact"
+                href="/#platform"
                 variant="secondary"
                 size="lg"
                 className="w-full"
                 onClick={() => setOpen(false)}
               >
-                Book a demo
+                Explore the platform
               </ButtonLink>
             </div>
             <p className="mt-5 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
-              14-day trial · No credit card
+              Academic prototype · Fictional data
             </p>
           </Container>
         </div>

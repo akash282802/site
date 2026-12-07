@@ -1,32 +1,57 @@
 import {
   Bell,
+  Building2,
+  ClipboardList,
   LayoutDashboard,
+  MapPin,
   Search,
   Sparkles,
-  Tags,
   TrendingUp,
-  Users,
 } from "lucide-react";
 
 const navItems = [
-  { label: "Overview", icon: LayoutDashboard, active: true },
-  { label: "Ask Lumen", icon: Sparkles },
-  { label: "Themes", icon: Tags },
-  { label: "Accounts", icon: Users },
-  { label: "Alerts", icon: Bell, badge: "3" },
+  { label: "Triage queue", icon: LayoutDashboard, active: true },
+  { label: "Complaints", icon: ClipboardList },
+  { label: "Hotspots", icon: MapPin },
+  { label: "Wards", icon: Building2 },
+  { label: "SLA breaches", icon: Bell, badge: "7" },
 ];
 
-const risks = [
-  { name: "Northwind", plan: "Scale · €42k ARR", score: 87, tone: "bg-[#f0a1a1]" },
-  { name: "Kite", plan: "Team · €18k ARR", score: 64, tone: "bg-[#f2cf8a]" },
-  { name: "Harbor", plan: "Team · €9k ARR", score: 51, tone: "bg-volt" },
+const priorities = [
+  {
+    id: "NS-4821",
+    title: "Drain overflow near school",
+    ward: "Ward 12 · Rajendra Nagar",
+    reports: 14,
+    severity: 3,
+    sla: "6h left",
+    tone: "bg-[#f0a1a1]",
+  },
+  {
+    id: "NS-4818",
+    title: "Streetlights out on main road",
+    ward: "Ward 4 · Kankarbagh",
+    reports: 9,
+    severity: 2,
+    sla: "19h left",
+    tone: "bg-[#f2cf8a]",
+  },
+  {
+    id: "NS-4809",
+    title: "Garbage pile at market corner",
+    ward: "Ward 7 · Patliputra",
+    reports: 7,
+    severity: 2,
+    sla: "11h left",
+    tone: "bg-[#f2cf8a]",
+  },
 ];
 
-const themes = [
-  { label: "Billing confusion", value: 32 },
-  { label: "Slow onboarding", value: 24 },
-  { label: "Mobile app bugs", value: 18 },
-  { label: "Pricing questions", value: 12 },
+const categories = [
+  { label: "Drainage", value: 32 },
+  { label: "Sanitation", value: 24 },
+  { label: "Streetlights", value: 18 },
+  { label: "Roads", value: 12 },
 ];
 
 function Sparkline() {
@@ -73,15 +98,15 @@ export function DashboardPreview() {
       >
         <div className="flex items-center justify-between">
           <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-faint">
-            Churn risk
+            SLA breaches
           </span>
           <span className="flex items-center gap-1 rounded-full bg-volt/10 px-1.5 py-0.5 text-[10px] font-medium text-volt">
-            <TrendingUp className="size-2.5" /> 18%
+            <TrendingUp className="size-2.5" /> 23%
           </span>
         </div>
-        <p className="mt-2 text-lg font-semibold tracking-tight text-ink">↓ 18%</p>
+        <p className="mt-2 text-lg font-semibold tracking-tight text-ink">↓ 7 open</p>
         <div className="mt-2 flex h-8 items-end gap-1">
-          {[70, 54, 62, 44, 38, 30, 22, 18].map((height, index) => (
+          {[70, 58, 60, 42, 36, 28, 22, 16].map((height, index) => (
             <span
               key={index}
               className="flex-1 rounded-sm bg-volt/70"
@@ -100,28 +125,28 @@ export function DashboardPreview() {
             <Sparkles className="size-3" />
           </span>
           <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-faint">
-            New theme
+            Duplicate merged
           </span>
         </div>
         <p className="mt-2.5 text-[13px] font-medium leading-snug text-ink">
-          Billing confusion is up 34% this week
+          14 drain reports became one issue in Ward 12
         </p>
         <div className="mt-3 flex items-center gap-1.5">
           <span className="rounded-full border border-line px-2 py-0.5 text-[9px] text-muted">
-            Zendesk
+            70 m radius
           </span>
           <span className="rounded-full border border-line px-2 py-0.5 text-[9px] text-muted">
-            Calls
+            7 days
           </span>
           <span className="rounded-full border border-line px-2 py-0.5 text-[9px] text-muted">
-            +2
+            +12
           </span>
         </div>
       </div>
 
       <div
         role="img"
-        aria-label="Preview of the Lumen analytics dashboard showing an AI answer about churn in EMEA, sentiment, and top customer themes"
+        aria-label="Preview of the NagarSetu officer dashboard showing a triage queue of drainage, streetlight, and sanitation complaints with severity, duplicate counts, and SLA deadlines"
         className="relative overflow-hidden rounded-2xl border border-line/90 bg-white/[0.04] p-1.5 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]"
       >
         <div className="overflow-hidden rounded-[13px] border border-line bg-[#090b0e]">
@@ -134,7 +159,7 @@ export function DashboardPreview() {
             </div>
             <div className="mx-auto hidden items-center gap-2 rounded-md border border-line bg-black/40 px-3 py-1 font-mono text-[10px] text-faint sm:flex">
               <span className="size-1.5 rounded-full bg-volt" />
-              app.lumen.so/overview
+              dashboard.nagarsetu.in/triage
             </div>
             <span className="ml-auto flex items-center gap-1.5 rounded-full border border-volt/20 bg-volt/[0.07] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-volt">
               <span className="size-1 rounded-full bg-volt animate-blink" />
@@ -149,7 +174,9 @@ export function DashboardPreview() {
                 <span className="flex size-5 items-center justify-center rounded-md bg-volt text-[10px] font-bold text-volt-ink">
                   N
                 </span>
-                <span className="text-[11px] font-medium text-ink">Northwind</span>
+                <span className="text-[11px] font-medium text-ink">
+                  Patna Municipal
+                </span>
                 <span className="ml-auto text-[9px] text-faint">⌄</span>
               </div>
               <nav className="flex flex-col gap-0.5">
@@ -165,7 +192,7 @@ export function DashboardPreview() {
                     <item.icon className="size-3.5" />
                     {item.label}
                     {item.badge ? (
-                      <span className="ml-auto rounded-full bg-volt/15 px-1.5 text-[9px] font-medium text-volt">
+                      <span className="ml-auto rounded-full bg-[#f0a1a1]/15 px-1.5 text-[9px] font-medium text-[#f0a1a1]">
                         {item.badge}
                       </span>
                     ) : null}
@@ -176,13 +203,13 @@ export function DashboardPreview() {
               <div className="mt-auto rounded-lg border border-line/70 p-2.5">
                 <div className="flex items-center gap-2">
                   <span className="flex size-6 items-center justify-center rounded-full bg-gradient-to-br from-lilac/70 to-sky/60 text-[9px] font-semibold text-canvas">
-                    MC
+                    RK
                   </span>
                   <div className="min-w-0 leading-tight">
                     <p className="truncate text-[10.5px] font-medium text-ink">
-                      Maya Chen
+                      Rakesh Kumar
                     </p>
-                    <p className="truncate text-[9px] text-faint">Team plan</p>
+                    <p className="truncate text-[9px] text-faint">Ward officer</p>
                   </div>
                 </div>
               </div>
@@ -193,15 +220,15 @@ export function DashboardPreview() {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <h3 className="text-[15px] font-semibold tracking-[-0.02em] text-ink">
-                    Overview
+                    Triage queue
                   </h3>
                   <p className="text-[10px] text-faint">
-                    Tuesday, 12 March · Last 30 days
+                    Patna · 10 wards · Updated 2 min ago
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="hidden -space-x-1.5 sm:flex">
-                    {["MC", "JW", "PR"].map((initials, index) => (
+                    {["RK", "AS", "MP"].map((initials, index) => (
                       <span
                         key={initials}
                         className="flex size-6 items-center justify-center rounded-full border-2 border-[#090b0e] text-[8px] font-semibold text-canvas"
@@ -219,72 +246,76 @@ export function DashboardPreview() {
                     ))}
                   </div>
                   <span className="rounded-full border border-line px-2 py-1 font-mono text-[9px] text-muted">
-                    Last 30 days
+                    Severity 3
                   </span>
                 </div>
               </div>
 
-              {/* Ask box */}
+              {/* Filter box */}
               <div className="mt-4 rounded-xl border border-line bg-white/[0.02] p-2">
                 <div className="flex items-center gap-2 rounded-lg px-2 py-1.5">
                   <Search className="size-3.5 shrink-0 text-volt" />
                   <span className="truncate text-[11.5px] text-ink">
-                    Why is churn rising in EMEA?
+                    Filter: overdue · drainage · Ward 12
                   </span>
                   <span className="ml-auto hidden rounded border border-line px-1.5 py-0.5 font-mono text-[9px] text-faint sm:inline">
                     ⌘ K
                   </span>
                   <span className="rounded-md bg-volt px-2 py-1 text-[9px] font-semibold text-volt-ink">
-                    Ask
+                    Apply
                   </span>
                 </div>
               </div>
 
-              {/* Answer */}
+              {/* Priority queue */}
               <div className="mt-3 rounded-xl border border-line bg-gradient-to-b from-white/[0.035] to-transparent p-3 sm:p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="flex items-center gap-1 rounded-full bg-volt/10 px-2 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.1em] text-volt">
                     <Sparkles className="size-2.5" />
-                    Answer
+                    Priority
                   </span>
                   <span className="font-mono text-[9px] text-faint">
-                    1,204 conversations · 4 sources · 3.8s
+                    142 open · 7 overdue · 3 need attention
                   </span>
                 </div>
                 <p className="mt-2.5 text-[13px] font-medium leading-snug text-ink sm:text-sm">
-                  Churn risk is concentrated in 3 accounts — billing confusion is
-                  the common thread.
+                  14 duplicate drain reports are now one issue on the school
+                  route.
                 </p>
-                <div className="mt-3 space-y-2">
-                  {risks.map((risk) => (
-                    <div key={risk.name} className="flex items-center gap-2.5">
-                      <span className="w-16 shrink-0 truncate text-[10px] font-medium text-ink sm:w-20">
-                        {risk.name}
+                <div className="mt-3 space-y-2.5">
+                  {priorities.map((issue) => (
+                    <div key={issue.id} className="flex items-center gap-2.5">
+                      <span
+                        className={`size-1.5 shrink-0 rounded-full ${issue.tone}`}
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[10.5px] font-medium text-ink">
+                          {issue.title}
+                        </p>
+                        <p className="truncate text-[9px] text-faint">
+                          {issue.ward} · {issue.reports} reports
+                        </p>
+                      </div>
+                      <span className="hidden shrink-0 font-mono text-[8.5px] text-faint sm:block">
+                        Sev {issue.severity}
                       </span>
-                      <span className="hidden w-24 shrink-0 truncate text-[9px] text-faint sm:block">
-                        {risk.plan}
-                      </span>
-                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
-                        <span
-                          className={`block h-full rounded-full ${risk.tone}`}
-                          style={{ width: `${risk.score}%` }}
-                        />
-                      </span>
-                      <span className="w-7 text-right font-mono text-[9px] text-muted">
-                        {risk.score}%
+                      <span className="shrink-0 rounded-full border border-line px-1.5 py-0.5 font-mono text-[8.5px] text-muted">
+                        {issue.sla}
                       </span>
                     </div>
                   ))}
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {["Billing", "Onboarding", "Mobile app"].map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-line bg-white/[0.02] px-2 py-0.5 text-[9px] text-muted"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  {["Drainage (32)", "Sanitation (24)", "Streetlights (18)"].map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-line bg-white/[0.02] px-2 py-0.5 text-[9px] text-muted"
+                      >
+                        {tag}
+                      </span>
+                    ),
+                  )}
                 </div>
               </div>
 
@@ -293,21 +324,21 @@ export function DashboardPreview() {
                 <div className="rounded-xl border border-line bg-white/[0.02] p-3">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-faint">
-                      Sentiment
+                      SLA compliance
                     </span>
                     <span className="rounded-full bg-volt/10 px-1.5 py-0.5 text-[9px] font-medium text-volt">
-                      +4.2
+                      +6 pts
                     </span>
                   </div>
                   <div className="mt-1 flex items-end justify-between gap-2">
                     <span className="text-2xl font-semibold tracking-tight text-ink">
-                      78
+                      86
                       <span className="text-[11px] font-normal text-faint">
                         /100
                       </span>
                     </span>
                     <span className="pb-1 font-mono text-[8px] text-faint">
-                      vs. last month
+                      vs. last week
                     </span>
                   </div>
                   <Sparkline />
@@ -316,24 +347,27 @@ export function DashboardPreview() {
                 <div className="rounded-xl border border-line bg-white/[0.02] p-3">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-faint">
-                      Top themes
+                      Top categories
                     </span>
-                    <span className="text-[9px] text-muted">4.2k mentions</span>
+                    <span className="text-[9px] text-muted">142 open</span>
                   </div>
                   <div className="mt-2.5 space-y-2">
-                    {themes.map((theme) => (
-                      <div key={theme.label} className="flex items-center gap-2">
+                    {categories.map((category) => (
+                      <div
+                        key={category.label}
+                        className="flex items-center gap-2"
+                      >
                         <span className="w-24 shrink-0 truncate text-[9px] text-muted">
-                          {theme.label}
+                          {category.label}
                         </span>
                         <span className="h-1 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
                           <span
                             className="block h-full rounded-full bg-white/25"
-                            style={{ width: `${theme.value * 2.4}%` }}
+                            style={{ width: `${category.value * 2.4}%` }}
                           />
                         </span>
                         <span className="w-6 text-right font-mono text-[8px] text-faint">
-                          {theme.value}%
+                          {category.value}%
                         </span>
                       </div>
                     ))}

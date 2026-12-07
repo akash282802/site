@@ -3,7 +3,7 @@ import { posts } from "@/lib/posts";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const updated = "2026-11-01T00:00:00.000Z";
+  const updated = "2026-12-01T00:00:00.000Z";
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: "/", lastModified: updated, changeFrequency: "weekly", priority: 1 },

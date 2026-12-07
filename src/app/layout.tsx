@@ -10,35 +10,36 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Lumen — Customer intelligence for teams who ship",
-    template: "%s — Lumen",
+    default: "NagarSetu — AI-powered civic grievance redressal",
+    template: "%s — NagarSetu",
   },
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "customer intelligence",
-    "customer feedback analytics",
-    "AI customer insights",
-    "sentiment analysis",
-    "churn prediction",
-    "voice of customer",
-    "product analytics",
+    "civic technology",
+    "grievance redressal",
+    "multilingual complaints",
+    "multimodal AI",
+    "geospatial matching",
+    "duplicate detection",
+    "SLA tracking",
+    "smart city",
+    "GovTech",
   ],
-  authors: [{ name: "Lumen Labs, Inc.", url: site.url }],
-  creator: "Lumen Labs, Inc.",
+  authors: [{ name: "NagarSetu project team", url: site.url }],
+  creator: "NagarSetu project team",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: site.url,
     siteName: site.name,
-    title: "Lumen — Customer intelligence for teams who ship",
+    title: "NagarSetu — AI-powered civic grievance redressal",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lumen — Customer intelligence for teams who ship",
+    title: "NagarSetu — AI-powered civic grievance redressal",
     description: site.description,
-    creator: "@lumen",
   },
   robots: {
     index: true,
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={cn(GeistSans.variable, GeistMono.variable, "h-full")}
     >
       <body className="min-h-full antialiased">

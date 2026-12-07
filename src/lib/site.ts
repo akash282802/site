@@ -1,10 +1,13 @@
 export const site = {
-  name: "Lumen",
-  tagline: "Customer intelligence for teams who ship",
+  name: "NagarSetu",
+  tagline: "AI-powered multilingual civic grievance redressal",
   description:
-    "Lumen turns support tickets, calls, reviews, and product events into clear answers your whole team can act on. Ask in plain English, act before churn.",
-  url: "https://lumen.so",
-  email: "hello@lumen.so",
+    "NagarSetu turns text, voice, photos, and location into routed, de-duplicated, SLA-bound civic complaints — with a dashboard for the officers who close them.",
+  url: "https://nagarsetu.in",
+  email: "hello@nagarsetu.in",
+  institution: "Muzaffarpur Institute of Technology, Muzaffarpur",
+  department: "Department of Information Technology",
+  academicYear: "2026–2027",
   socials: {
     x: "https://x.com",
     linkedin: "https://linkedin.com",
@@ -13,58 +16,60 @@ export const site = {
 };
 
 export const primaryNav = [
-  { label: "Product", href: "/#product" },
-  { label: "Customers", href: "/#customers" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Blog", href: "/blog" },
+  { label: "Platform", href: "/#platform" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Technology", href: "/#stack" },
+  { label: "Rollout", href: "/pricing" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerNav = [
   {
-    title: "Product",
+    title: "Platform",
     links: [
-      { label: "Overview", href: "/#product" },
-      { label: "Integrations", href: "/#integrations" },
-      { label: "Pricing", href: "/pricing" },
-      { label: "Changelog", href: "/changelog" },
+      { label: "Overview", href: "/#platform" },
+      { label: "How it works", href: "/#how-it-works" },
+      { label: "Technology", href: "/#stack" },
+      { label: "Who it serves", href: "/#impact" },
     ],
   },
   {
-    title: "Company",
+    title: "Project",
     links: [
       { label: "About", href: "/about" },
-      { label: "Customers", href: "/#customers" },
-      { label: "Careers", href: "/about#careers" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "Blog", href: "/blog" },
+      { label: "Scope & evaluation", href: "/#evaluation" },
+      { label: "Field notes", href: "/blog" },
       { label: "Changelog", href: "/changelog" },
-      { label: "Integrations", href: "/#integrations" },
-      { label: "Book a demo", href: "/contact" },
     ],
   },
   {
-    title: "Legal",
+    title: "Connect",
     links: [
+      { label: "Contact the team", href: "/contact" },
+      { label: "Pilot & rollout", href: "/pricing" },
+      { label: "FAQ", href: "/#faq" },
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
-      { label: "DPA", href: "/terms#data-processing-addendum" },
     ],
   },
 ];
 
-export const trustLogos = [
-  "Northwind",
-  "Kite",
-  "Fieldnote",
-  "Arc",
-  "Ode",
-  "Parallel",
-  "Harbor",
-  "Sundial",
+export const techStack = [
+  { name: "Next.js", tag: "App + API", abbr: "Nx" },
+  { name: "React", tag: "Interface", abbr: "Re" },
+  { name: "TypeScript", tag: "Typed logic", abbr: "TS" },
+  { name: "Tailwind CSS", tag: "Styling", abbr: "Tw" },
+  { name: "shadcn/ui", tag: "Components", abbr: "Sc" },
+  { name: "LangChain", tag: "Agent tools", abbr: "Lc" },
+  { name: "LangGraph", tag: "Workflows", abbr: "Lg" },
+  { name: "Deep Agents", tag: "Orchestration", abbr: "Da" },
+  { name: "Gemini", tag: "Vision + voice", abbr: "Ge" },
+  { name: "MongoDB", tag: "Complaint store", abbr: "Mo" },
+  { name: "Leaflet", tag: "Maps", abbr: "Le" },
+  { name: "Recharts", tag: "Charts", abbr: "Rc" },
+  { name: "Twilio", tag: "WhatsApp", abbr: "Tl" },
+  { name: "Haversine", tag: "Ward matching", abbr: "Ha" },
+  { name: "Union-find", tag: "Duplicate merge", abbr: "Uf" },
+  { name: "Rule engine", tag: "SLA fallback", abbr: "Ru" },
 ];

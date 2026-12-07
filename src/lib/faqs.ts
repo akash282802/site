@@ -5,40 +5,30 @@ export type FaqItem = {
 
 export const faqs: FaqItem[] = [
   {
-    question: "What counts as a conversation?",
+    question: "What would a ward pilot actually involve?",
     answer:
-      "A conversation is any inbound unit of customer feedback — a support ticket, a call transcript, a review, a survey response, or a chat thread. Messages inside the same thread are grouped together, so you only pay once per conversation.",
+      "One ward, a small group of officers, and a partner-approved sample of complaints. We would map the ward's categories and departments, configure SLA hours, tune the duplicate radius, and review accuracy and workflow every week. The academic prototype would not connect to live government systems during the pilot.",
   },
   {
-    question: "How long does setup take?",
+    question: "Is there a price for the prototype?",
     answer:
-      "Most teams are live in under ten minutes. Connect a source with a read-only key, and Lumen backfills up to three years of history, groups it into themes, and starts answering questions immediately. No schema, no warehouse, no data team required.",
+      "No. NagarSetu is an academic project, not a commercial product. There are no paid plans, subscriptions, or per-ticket fees. Any pilot would be a research collaboration, agreed in writing with the partner institution and municipal body.",
   },
   {
-    question: "Is our customer data used to train models?",
+    question: "Who owns the data in a pilot?",
     answer:
-      "Never. Your data is encrypted in transit and at rest, isolated per workspace, and never used to train shared or third-party models. We are SOC 2 Type II certified, GDPR-ready, and offer data residency in the US and EU.",
+      "The municipal partner would own its complaint data. The project team would process it only for the agreed pilot, under a data processing agreement, and would not use it for advertising or shared model training. The current prototype uses fictional data only.",
   },
   {
-    question: "Which tools does Lumen integrate with?",
+    question: "What still needs to be built before public use?",
     answer:
-      "Zendesk, Intercom, Front, HubSpot, Salesforce, Gong, Zoom, Slack, Jira, Linear, App Store Connect, Trustpilot, G2, Discord, and 25+ more. There is also a typed API and webhooks for anything custom.",
+      "Production authentication, rate limiting, accessibility checks, stronger persistent storage, a full privacy review, and authorized integrations with municipal systems. The synopsis lists these as planned work, not finished features.",
   },
   {
-    question: "Can I keep my existing tags and themes?",
+    question: "Can the team present the prototype?",
     answer:
-      "Yes. Lumen learns your taxonomy during onboarding and maps existing tags to themes. You can rename, merge, or pin themes at any time, and every answer respects those definitions.",
-  },
-  {
-    question: "What happens when my trial ends?",
-    answer:
-      "Nothing breaks. Your workspace moves to the free Starter plan, and your data stays available for 90 days. Upgrade whenever you are ready — no card is required to start the trial.",
-  },
-  {
-    question: "Do you offer discounts for startups or nonprofits?",
-    answer:
-      "Yes. Eligible startups under 20 people get 50% off Team for the first year, and registered nonprofits get 40% off any plan. Reach out to hello@lumen.so with a little context.",
+      "Yes. We can walk through the multilingual intake, triage queue, duplicate merge, and officer dashboard on fictional data. Write to hello@nagarsetu.in with a preferred date and the audience.",
   },
 ];
 
-export const pricingFaqs = faqs.slice(0, 5);
+export const pilotFaqs = faqs;

@@ -33,19 +33,19 @@ export function SiteFooter() {
       <Container className="relative z-10">
         <div className="grid gap-12 py-16 md:grid-cols-[1.4fr_2fr] lg:py-20">
           <div className="max-w-xs">
-            <Link href="/" aria-label="Lumen home" className="inline-flex">
+            <Link href="/" aria-label={`${site.name} home`} className="inline-flex">
               <Logo />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              Customer intelligence for teams who ship. Turn every conversation
-              into a decision.
+              Civic complaints in Hindi, Hinglish, or English — triaged,
+              de-duplicated, and tracked to a deadline.
             </p>
             <div className="mt-6 flex items-center gap-2">
               <a
                 href={site.socials.x}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Lumen on X"
+                aria-label={`${site.name} on X`}
                 className="flex size-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink"
               >
                 <XIcon className="size-3.5" />
@@ -54,7 +54,7 @@ export function SiteFooter() {
                 href={site.socials.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Lumen on LinkedIn"
+                aria-label={`${site.name} on LinkedIn`}
                 className="flex size-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink"
               >
                 <LinkedInIcon className="size-4" />
@@ -63,7 +63,7 @@ export function SiteFooter() {
                 href={site.socials.github}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Lumen on GitHub"
+                aria-label={`${site.name} on GitHub`}
                 className="flex size-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-ink"
               >
                 <GitHubIcon className="size-4" />
@@ -71,7 +71,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {footerNav.map((group) => (
               <div key={group.title}>
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">
@@ -95,16 +95,16 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-4 border-t border-line py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Lumen Labs, Inc. All rights reserved.</p>
+          <p>© 2026 NagarSetu · MIT Muzaffarpur</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span className="inline-flex items-center gap-2">
               <span className="relative flex size-1.5">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-volt opacity-60" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-volt" />
               </span>
-              All systems operational
+              Prototype build
             </span>
-            <span>San Francisco · Amsterdam</span>
+            <span>Muzaffarpur, Bihar</span>
             <a
               href={`mailto:${site.email}`}
               className="transition-colors hover:text-ink"
@@ -117,9 +117,9 @@ export function SiteFooter() {
 
       <div
         aria-hidden
-        className="pointer-events-none relative -mb-[0.18em] select-none overflow-hidden text-center text-[clamp(5rem,22vw,17rem)] font-semibold leading-[0.8] tracking-[-0.07em] text-white/[0.028]"
+        className="pointer-events-none relative -mb-[0.18em] select-none overflow-hidden text-center text-[clamp(4rem,16vw,13rem)] font-semibold leading-[0.8] tracking-[-0.07em] text-white/[0.028]"
       >
-        lumen
+        nagarsetu
       </div>
     </footer>
   );

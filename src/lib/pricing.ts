@@ -1,9 +1,8 @@
-export type Plan = {
+export type RolloutStage = {
   name: string;
+  stage: string;
   tagline: string;
-  monthly: number | null;
-  annual: number | null;
-  priceNote: string;
+  status: string;
   badge?: string;
   cta: string;
   href: string;
@@ -12,69 +11,70 @@ export type Plan = {
   highlighted?: boolean;
 };
 
-export const plans: Plan[] = [
+export const stages: RolloutStage[] = [
   {
-    name: "Starter",
-    tagline: "For small teams getting their first real signal.",
-    monthly: 0,
-    annual: 0,
-    priceNote: "Free forever",
-    cta: "Start for free",
-    href: "/contact",
-    footerNote: "No credit card required",
+    name: "Prototype",
+    stage: "Now",
+    tagline:
+      "The academic build: fictional data, ten Patna-area wards, and a complete intake-to-ticket workflow.",
+    status: "In evaluation",
+    cta: "See the prototype",
+    href: "/#platform",
+    footerNote: "No paid plan · Academic use only",
     features: [
-      "1,000 conversations / month",
-      "3 seats",
-      "2 data sources",
-      "90-day history",
-      "Community support",
+      "Text, photo, voice, GPS, and WhatsApp intake",
+      "Hindi, Hinglish, and English",
+      "Explainable category and 1–3 severity",
+      "70 m / 7-day duplicate consolidation",
+      "Department assignment with SLA hours",
+      "Citizen tracking and officer dashboard",
     ],
   },
   {
-    name: "Team",
-    tagline: "For product and support teams who ship weekly.",
-    monthly: 249,
-    annual: 199,
-    priceNote: "per workspace / month",
-    badge: "Most popular",
-    cta: "Start free trial",
+    name: "Ward pilot",
+    stage: "Next",
+    tagline:
+      "A supervised pilot with one municipal ward, real reference data, and a small group of officers.",
+    status: "Proposed",
+    badge: "Proposed path",
+    cta: "Discuss a pilot",
     href: "/contact",
-    footerNote: "14-day free trial",
+    footerNote: "Requires a municipal partner",
     highlighted: true,
     features: [
-      "10,000 conversations / month",
-      "15 seats included",
-      "25+ native integrations",
-      "Ask Lumen + saved answers",
-      "Slack and email alerts",
-      "12-month history",
+      "Ward-level category and department mapping",
+      "Officer accounts with scoped permissions",
+      "Local language review with ward staff",
+      "Duplicate threshold tuning on real reports",
+      "SLA policy configuration and breach alerts",
+      "Weekly accuracy and workflow review",
     ],
   },
   {
-    name: "Scale",
-    tagline: "For companies running customer insight at scale.",
-    monthly: 749,
-    annual: 599,
-    priceNote: "per workspace / month",
-    cta: "Start free trial",
-    href: "/contact",
-    footerNote: "Custom terms available",
+    name: "City rollout",
+    stage: "Later",
+    tagline:
+      "A multi-ward deployment with the authentication, privacy, and integration work a public service needs.",
+    status: "Out of current scope",
+    cta: "Read the limits",
+    href: "/#evaluation",
+    footerNote: "Not claimed by this prototype",
     features: [
-      "50,000 conversations / month",
-      "Unlimited seats",
-      "Custom themes and forecasting",
-      "SSO / SAML + SCIM",
-      "3-year history",
-      "Dedicated success manager",
+      "Production authentication and rate limiting",
+      "Live municipal system integration",
+      "Accessibility and privacy review",
+      "Regional language packs beyond the current three",
+      "Operational dashboards for department heads",
+      "Independent evaluation and public reporting",
     ],
   },
 ];
 
 export type ComparisonRow = {
   label: string;
-  starter: string | boolean;
-  team: string | boolean;
-  scale: string | boolean;
+  prototype: string | boolean;
+  pilot: string | boolean;
+  city: string | boolean;
 };
 
 export type ComparisonGroup = {
@@ -84,35 +84,36 @@ export type ComparisonGroup = {
 
 export const comparison: ComparisonGroup[] = [
   {
-    title: "Analysis",
+    title: "Intake & triage",
     rows: [
-      { label: "Conversations / month", starter: "1,000", team: "10,000", scale: "50,000" },
-      { label: "Data sources", starter: "2", team: "25+", scale: "Unlimited" },
-      { label: "Ask Lumen in plain English", starter: false, team: true, scale: true },
-      { label: "Custom themes & taxonomy", starter: false, team: true, scale: true },
-      { label: "Forecasting & churn scoring", starter: false, team: false, scale: true },
-      { label: "Custom AI models", starter: false, team: false, scale: true },
+      { label: "Wards covered", prototype: "10 (fictional)", pilot: "1 real ward", city: "All city wards" },
+      { label: "Languages", prototype: "Hindi · Hinglish · English", pilot: "Same, reviewed locally", city: "Regional packs" },
+      { label: "Input modes", prototype: "Text · photo · voice · GPS", pilot: "Same", city: "Same + live integration" },
+      { label: "Complaint categories", prototype: "Configured set", pilot: "Ward-tuned set", city: "City taxonomy" },
+      { label: "Severity levels", prototype: "1–3 with explanation", pilot: "1–3, reviewed", city: "Policy-aligned" },
+      { label: "Spam rejection", prototype: true, pilot: true, city: true },
     ],
   },
   {
-    title: "Collaboration",
+    title: "Operations",
     rows: [
-      { label: "Seats included", starter: "3", team: "15", scale: "Unlimited" },
-      { label: "Saved answers & share links", starter: false, team: true, scale: true },
-      { label: "Slack and email alerts", starter: false, team: true, scale: true },
-      { label: "Role-based permissions", starter: false, team: true, scale: true },
-      { label: "Audit logs", starter: false, team: false, scale: true },
+      { label: "Officer accounts", prototype: "Demo roles", pilot: "Scoped accounts", city: "SSO + roles" },
+      { label: "Department mapping", prototype: "Configurable", pilot: "Ward-specific", city: "City-wide" },
+      { label: "SLA policies", prototype: "Configured hours", pilot: "Partner-defined", city: "Policy-aligned" },
+      { label: "Duplicate window", prototype: "70 m / 7 days", pilot: "Tuned per category", city: "Tuned + audited" },
+      { label: "Map and ward charts", prototype: true, pilot: true, city: true },
+      { label: "Escalation workflow", prototype: "Queue view", pilot: "Named escalation", city: "Department SLAs" },
     ],
   },
   {
-    title: "Security & support",
+    title: "Evaluation & governance",
     rows: [
-      { label: "SOC 2 Type II", starter: true, team: true, scale: true },
-      { label: "SSO / SAML + SCIM", starter: false, team: false, scale: true },
-      { label: "Data residency", starter: false, team: false, scale: true },
-      { label: "History retention", starter: "90 days", team: "12 months", scale: "3 years" },
-      { label: "Support", starter: "Community", team: "Email", scale: "Dedicated CSM" },
-      { label: "Uptime SLA", starter: false, team: false, scale: "99.99%" },
+      { label: "Evaluation data", prototype: "285 fictional samples", pilot: "Partner-approved sample", city: "Independent audit" },
+      { label: "Unseen validation", prototype: "Proposed", pilot: "Held-out set", city: "Continuous" },
+      { label: "Production authentication", prototype: false, pilot: "Planned", city: true },
+      { label: "Privacy review", prototype: "Project-level", pilot: "Partner review", city: "Statutory review" },
+      { label: "Live government integration", prototype: false, pilot: false, city: true },
+      { label: "Public impact claims", prototype: false, pilot: false, city: "Measured" },
     ],
   },
 ];
